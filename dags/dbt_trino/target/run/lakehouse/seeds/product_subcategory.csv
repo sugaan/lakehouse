@@ -1,0 +1,14 @@
+
+    
+    
+    
+    create table "iceberg"."landing"."product_subcategory" ("subcategory_id" INTEGER,"subcategory_name" VARCHAR,"category_id" INTEGER) 
+  ;
+    -- dbt seed --
+    
+          insert into "iceberg"."landing"."product_subcategory" ("subcategory_id", "subcategory_name", "category_id") values
+          (?,?,?),(?,?,?),(?,?,?),(?,?,?),(?,?,?),(?,?,?)
+      
+
+;
+  

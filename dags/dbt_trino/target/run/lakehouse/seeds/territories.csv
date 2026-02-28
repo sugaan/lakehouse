@@ -1,0 +1,14 @@
+
+    
+    
+    
+    create table "iceberg"."landing"."territories" ("territory_id" INTEGER,"territory_name" VARCHAR,"country_code" VARCHAR,"region" VARCHAR) 
+  ;
+    -- dbt seed --
+    
+          insert into "iceberg"."landing"."territories" ("territory_id", "territory_name", "country_code", "region") values
+          (?,?,?,?),(?,?,?,?),(?,?,?,?),(?,?,?,?),(?,?,?,?),(?,?,?,?),(?,?,?,?),(?,?,?,?),(?,?,?,?),(?,?,?,?)
+      
+
+;
+  

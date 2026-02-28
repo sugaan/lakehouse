@@ -1,0 +1,41 @@
+# docker-compose-trino.yaml
+
+networks:
+  lakehouse-net:
+    external: true   # ← connects to the SAME network created in lake compose
+
+services:
+
+  # ── Coordinator: receives SQL, plans query ─────────────────────────────────
+  trino-coordinator:
+    image: trinodb/trino:435
+    container_name: trino-coordinator
+    ports:
+      - "8080:8080"     # Trino Web UI + query API
+    volumes:
+      - ./trino_config/coordinator/config.properties:/etc/trino/config.properties
+      - ./trino_config/coordinator/jvm.config:/etc/trino/jvm.config
+      - ./trino_config/coordinator/node.properties:/etc/trino/node.properties
+      - ./trino_config/catalog/iceberg.properties:/etc/trino/catalog/iceberg.properties
+    networks:
+      - lakehouse-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/v1/status"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
+  # ── Worker: executes query tasks, reads/writes files ──────────────────────
+  trino-worker:
+    image: trinodb/trino:435
+    container_name: trino-worker
+    depends_on:
+      trino-coordinator:
+        condition: service_healthy
+    volumes:
+      - ./trino_config/worker/config.properties:/etc/trino/config.properties
+      - ./trino_config/worker/jvm.config:/etc/trino/jvm.config
+      - ./trino_config/worker/node.properties:/etc/trino/node.properties
+      - ./trino_config/catalog/iceberg.properties:/etc/trino/catalog/iceberg.properties
+    networks:
+      - lakehouse-net

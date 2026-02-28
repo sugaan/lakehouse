@@ -1,0 +1,27 @@
+name: 'lakehouse'
+version: '1.0.0'
+config-version: 2
+
+profile: 'dbt_trino'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+flags:
+  require_certificate_validation: false
+
+seeds:
+  lakehouse:
+    +schema: landing
+
+models:
+  lakehouse:
+    staging:
+      +materialized: table
+      +schema: staging
+    curated:
+      +materialized: table
+      +schema: curated
